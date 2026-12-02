@@ -1,0 +1,52 @@
+=== 1. COX1: UPGMA frente a NJ con la misma matriz de distancias p ===
+Biparticiones internas (árbol no enraizado):
+  {Chimpancé, Humano} | {Gibón, Gorila, Orangután}        UPGMA: sí   NJ: sí
+  {Gibón, Orangután} | {Chimpancé, Gorila, Humano}        UPGMA: sí   NJ: sí
+Distancia de Robinson-Foulds = 0  ->  misma topología no enraizada
+
+Longitudes de rama por bipartición (UPGMA desenraizado: las dos ramas de la raíz se suman):
+  rama                                         UPGMA        NJ  NJ-UPGMA
+  Humano                                     0.04345   0.04499  +0.00154
+  Gorila                                     0.05237   0.05229  -0.00008
+  Gibón                                      0.07728   0.07815  +0.00086
+  Chimpancé                                  0.04345   0.04191  -0.00154
+  Orangután                                  0.07317   0.07490  +0.00173
+  {Chimpancé, Humano} | {Gibón, Gorila, Orangután}   0.00892   0.00900  +0.00008
+  {Gibón, Orangután} | {Chimpancé, Gorila, Humano}   0.02081   0.01905  -0.00176
+  Longitud total del árbol                   0.31944   0.32028
+
+Distancias raíz-hoja:
+  UPGMA (raíz del algoritmo): Gorila=0.07523, Humano=0.07523, Gibón=0.07523, Chimpancé=0.07523, Orangután=0.07523
+  NJ (raíz en el punto medio de la rama del gibón, solo para dibujar): Gorila=0.11041, Humano=0.11211, Gibón=0.03907, Chimpancé=0.10903, Orangután=0.11398
+  NJ, distancia de cada hominoideo al nodo donde se une el gibón:
+    Humano     0.07304
+    Chimpancé  0.06996
+    Gorila     0.07134
+    Orangután  0.07490
+
+Ajuste a la matriz (distancias en el árbol frente a distancias p):
+  UPGMA  suma de cuadrados de residuos = 1.334e-04; residuo máximo = 0.00584
+  NJ     suma de cuadrados de residuos = 1.266e-04; residuo máximo = 0.00689
+  Pares (d_p | UPGMA | NJ):
+        Humano-Chimpancé  0.08690 | 0.08690 | 0.08690
+        Humano-Gorila     0.10895 | 0.10473 | 0.10627
+        Humano-Orangután  0.14462 | 0.14635 | 0.14794
+        Humano-Gibón      0.14916 | 0.15045 | 0.15118
+     Chimpancé-Gorila     0.10052 | 0.10473 | 0.10319
+     Chimpancé-Orangután  0.14332 | 0.14635 | 0.14486
+     Chimpancé-Gibón      0.15499 | 0.15045 | 0.14810
+        Gorila-Orangután  0.15110 | 0.14635 | 0.14624
+        Gorila-Gibón      0.14462 | 0.15045 | 0.14948
+     Orangután-Gibón      0.15305 | 0.15045 | 0.15305
+
+=== 2. Ejemplo sintético: árbol aditivo sin reloj molecular ===
+Árbol verdadero ((A:1,B:1):2,C:1,(D:1,E:4):1); E acumula cuatro veces más cambios que su hermano D
+Matriz derivada:
+  A    0    2    4    5    8
+  B    2    0    4    5    8
+  C    4    4    0    3    6
+  D    5    5    3    0    5
+  E    8    8    6    5    0
+UPGMA: (E:3.38,((A:1.00,B:1.00):1.25,(C:1.50,D:1.50):0.75):1.12);
+NJ:    (D:1.00,E:4.00,(C:1.00,(A:1.00,B:1.00):2.00):1.00);
+RF(UPGMA, verdadero) = 2; RF(NJ, verdadero) = 0

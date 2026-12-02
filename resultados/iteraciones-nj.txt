@@ -1,0 +1,47 @@
+=== Iteración 1 (n = 5) ===
+Matriz D:
+                   Homo_sapie Pan_troglo Gorilla_go Pongo_pygm Hylobates_
+Homo_sapiens          0.00000    0.08690    0.10895    0.14462    0.14916
+Pan_troglodytes       0.08690    0.00000    0.10052    0.14332    0.15499
+Gorilla_gorilla       0.10895    0.10052    0.00000    0.15110    0.14462
+Pongo_pygmaeus        0.14462    0.14332    0.15110    0.00000    0.15305
+Hylobates_lar         0.14916    0.15499    0.14462    0.15305    0.00000
+Sumas r(i): Homo_sapiens=0.48962, Pan_troglodytes=0.48573, Gorilla_gorilla=0.50519, Pongo_pygmaeus=0.59209, Hylobates_lar=0.60182
+Matriz Q = (n-2)·d(i,j) − r(i) − r(j), con n-2 = 3:
+                   Homo_sapie Pan_troglo Gorilla_go Pongo_pygm Hylobates_
+Homo_sapiens                —   -0.71466   -0.66796   -0.64786   -0.64397
+Pan_troglodytes      -0.71466          —   -0.68936   -0.64786   -0.62257
+Gorilla_gorilla      -0.66796   -0.68936          —   -0.64397   -0.67315
+Pongo_pygmaeus       -0.64786   -0.64786   -0.64397          —   -0.73476
+Hylobates_lar        -0.64397   -0.62257   -0.67315   -0.73476          —
+Par seleccionado: Pongo_pygmaeus + Hylobates_lar  (Q mínimo = -0.734760)
+Nuevo nodo U1: rama a Pongo_pygmaeus = 0.074903, rama a Hylobates_lar = 0.078145
+Distancias al nuevo nodo: d(U1,Homo_sapiens)=0.070363, d(U1,Pan_troglodytes)=0.072633, d(U1,Gorilla_gorilla)=0.071336
+
+=== Iteración 2 (n = 4) ===
+Matriz D:
+                   Homo_sapie Pan_troglo Gorilla_go         U1
+Homo_sapiens          0.00000    0.08690    0.10895    0.07036
+Pan_troglodytes       0.08690    0.00000    0.10052    0.07263
+Gorilla_gorilla       0.10895    0.10052    0.00000    0.07134
+U1                    0.07036    0.07263    0.07134    0.00000
+Sumas r(i): Homo_sapiens=0.26621, Pan_troglodytes=0.26005, Gorilla_gorilla=0.28080, U1=0.21433
+Matriz Q = (n-2)·d(i,j) − r(i) − r(j), con n-2 = 2:
+                   Homo_sapie Pan_troglo Gorilla_go         U1
+Homo_sapiens                —   -0.35246   -0.32912   -0.33982
+Pan_troglodytes      -0.35246          —   -0.33982   -0.32912
+Gorilla_gorilla      -0.32912   -0.33982          —   -0.35246
+U1                   -0.33982   -0.32912   -0.35246          —
+Par seleccionado: Homo_sapiens + Pan_troglodytes  (Q mínimo = -0.352464)
+  Empate con: Gorilla_gorilla + U1
+Nuevo nodo U2: rama a Homo_sapiens = 0.044990, rama a Pan_troglodytes = 0.041910
+Distancias al nuevo nodo: d(U2,Gorilla_gorilla)=0.061284, d(U2,U1)=0.028048
+
+=== Unión final de Gorilla_gorilla, U1, U2 en U3 ===
+                   Gorilla_go         U1         U2
+Gorilla_gorilla       0.00000    0.07134    0.06128
+U1                    0.07134    0.00000    0.02805
+U2                    0.06128    0.02805    0.00000
+Ramas: Gorilla_gorilla = 0.052286, U1 = 0.019050, U2 = 0.008998
+
+Newick: (Gorilla_gorilla:0.052285992,(Pongo_pygmaeus:0.074902724,Hylobates_lar:0.078145266):0.019049935,(Homo_sapiens:0.044990272,Pan_troglodytes:0.041909858):0.008998054);

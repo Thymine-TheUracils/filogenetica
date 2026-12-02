@@ -1,0 +1,5 @@
+numpy
+matplotlib
+# Solo para los scripts proporcionados y para src/comparar_biopython.py:
+biopython
+pillow

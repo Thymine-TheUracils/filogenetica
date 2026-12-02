@@ -1,0 +1,36 @@
+Biopython 1.88
+
+=== Prueba: 4 taxones de los apuntes ===
+Newick propio:    (Gorila:3.000000000,Orangutan:7.000000000,(Humano:1.000000000,Chimpance:1.000000000):2.000000000);
+Newick Biopython: ((Humano:1.000000000,Chimpance:1.000000000)Inner1:2.000000000,Gorila:3.000000000,Orangutan:7.000000000)Inner2:0.000000000;
+Robinson-Foulds = 0; diferencia máxima en longitudes de rama = 0.00e+00
+  Gorila                                        propio=3.000000000  Biopython=3.000000000
+  Chimpance                                     propio=1.000000000  Biopython=1.000000000
+  Humano                                        propio=1.000000000  Biopython=1.000000000
+  Orangutan                                     propio=7.000000000  Biopython=7.000000000
+  {Gorila, Orangutan} | {Chimpance, Humano}     propio=2.000000000  Biopython=2.000000000
+
+=== Prueba: 5 taxones a-e ===
+Newick propio:    (d:2.000000000,e:1.000000000,(c:4.000000000,(a:2.000000000,b:3.000000000):3.000000000):2.000000000);
+Newick Biopython: (((a:2.000000000,b:3.000000000)Inner1:3.000000000,c:4.000000000)Inner2:2.000000000,d:2.000000000,e:1.000000000)Inner3:0.000000000;
+Robinson-Foulds = 0; diferencia máxima en longitudes de rama = 0.00e+00
+  b                                             propio=3.000000000  Biopython=3.000000000
+  a                                             propio=2.000000000  Biopython=2.000000000
+  c                                             propio=4.000000000  Biopython=4.000000000
+  d                                             propio=2.000000000  Biopython=2.000000000
+  e                                             propio=1.000000000  Biopython=1.000000000
+  {c, d, e} | {a, b}                            propio=3.000000000  Biopython=3.000000000
+  {d, e} | {a, b, c}                            propio=2.000000000  Biopython=2.000000000
+
+=== COX1, cinco primates ===
+Newick propio:    (Gorilla_gorilla:0.052285992,(Pongo_pygmaeus:0.074902724,Hylobates_lar:0.078145266):0.019049935,(Homo_sapiens:0.044990272,Pan_troglodytes:0.041909858):0.008998054);
+Newick Biopython: (((Hylobates_lar:0.078145266,Pongo_pygmaeus:0.074902724)Inner1:0.019049935,Gorilla_gorilla:0.052285992)Inner2:0.008998054,Pan_troglodytes:0.041909858,Homo_sapiens:0.044990272)Inner3:0.000000000;
+Robinson-Foulds = 0; diferencia máxima en longitudes de rama = 1.73e-17
+  Humano                                        propio=0.044990272  Biopython=0.044990272
+  Gorila                                        propio=0.052285992  Biopython=0.052285992
+  Gibón                                         propio=0.078145266  Biopython=0.078145266
+  Chimpancé                                     propio=0.041909858  Biopython=0.041909858
+  Orangután                                     propio=0.074902724  Biopython=0.074902724
+  {Chimpancé, Humano} | {Gibón, Gorila, Orangután} propio=0.008998054  Biopython=0.008998054
+  {Gibón, Orangután} | {Chimpancé, Gorila, Humano} propio=0.019049935  Biopython=0.019049935
+
